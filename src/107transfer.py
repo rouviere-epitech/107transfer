@@ -33,18 +33,28 @@ def produit(paire, x):
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         return usage()
+    if len(sys.argv) <= 1:
+        print("Error: No arguments provided.")
+        exit(84)
+    if len(sys.argv[1]) == 0:
+        print("Error: Empty argument provided.")
+        exit(84)
     paire = []
-    for i in range(1, len(sys.argv), 2):
-        numerator = sys.argv[i]
-        denominator = sys.argv[i + 1]
-        numerateur = parse_number(numerator)
-        denominator = parse_number(denominator)
-        paire.append((numerateur, denominator))
+    try:
+        for i in range(1, len(sys.argv), 2):
+            numerator = sys.argv[i]
+            denominator = sys.argv[i + 1]
+            numerateur = parse_number(numerator)
+            denominator = parse_number(denominator)
+            paire.append((numerateur, denominator))
+    except:
+        print("Error: Invalid number format.")
+        exit(84)
     x = 0
     step = 0.001
-    while x <= 1:
+    while x < 1.001:
         value = produit(paire, x)
-        print(f"{x:.3f} -> {value:.3f}")
+        print(f"{x:.3f} -> {value:.5f}")
         x += step
 
 main()
