@@ -21,6 +21,9 @@ def horner(array, x):
 def ratio(numerateur, denominateur, x):
     numerateur_value = horner(numerateur, x)
     denominateur_value = horner(denominateur, x)
+    if denominateur_value == 0:
+        print("Error: Division by zero.", file=sys.stderr)
+        exit(84)
     division = numerateur_value / denominateur_value
     return division
 
@@ -34,12 +37,16 @@ def main():
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         return usage()
     if len(sys.argv) <= 1:
-        print("Error: No arguments provided.")
+        print("Error: No arguments provided.", file=sys.stderr)
         exit(84)
-    if len(sys.argv[1]) == 0:
-        print("Error: Empty argument provided.")
-        exit(84)
+    for arg in sys.argv[1:]:
+        if len(arg) == 0:
+            print("Error: Empty argument provided.", file=sys.stderr)
+            exit(84)
     paire = []
+    if (len(sys.argv) - 1) % 2 != 0:
+        print("Error: Arguments must be given in num/den pairs.", file=sys.stderr)
+        exit(84)
     try:
         for i in range(1, len(sys.argv), 2):
             numerator = sys.argv[i]
@@ -48,13 +55,12 @@ def main():
             denominator = parse_number(denominator)
             paire.append((numerateur, denominator))
     except:
-        print("Error: Invalid number format.")
+        print("Error: Invalid number format.", file=sys.stderr)
         exit(84)
-    x = 0
-    step = 0.001
-    while x < 1.001:
+    for i in range(1001):
+        x = i / 1000
         value = produit(paire, x)
         print(f"{x:.3f} -> {value:.5f}")
-        x += step
+    exit(0)
 
 main()
